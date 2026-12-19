@@ -26,4 +26,19 @@
   },
 */
 window.PROJECTS = [
+  {
+    id: 'bwsi',
+    title: 'Applied Engineering, AI & Future Tech Spring 2026',
+    summary: 'BWSI \u2014 MIT Beaver Works Summer Institute',
+    featured: true,
+    block: {
+      Program: 'BWSI',
+      Term: 'Spring 2026',
+    },
+    media: [],
+    sections: [
+      { h: 'Overview', p: ['Details coming soon.'] },
+    ],
+    links: [],
+  },
 ];
