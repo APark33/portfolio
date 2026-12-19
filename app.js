@@ -46,7 +46,7 @@
     const m = item(current.media[index]);
     const stage = $('#stage');
     if (VIDEO.test(m.file)) {
-      stage.innerHTML = `<video controls playsinline preload="metadata" poster="${poster(current, m.file)}" src="${path(current, m.file)}"></video>`;
+      stage.innerHTML = `<video controls autoplay muted loop playsinline preload="auto" poster="${poster(current, m.file)}" src="${path(current, m.file)}"></video>`;
       const v = stage.querySelector('video');
       v.addEventListener('loadedmetadata', () => v.classList.toggle('tall', v.videoHeight > v.videoWidth));
       const pi = new Image(); pi.onload = () => v.classList.toggle('tall', pi.naturalHeight > pi.naturalWidth); pi.src = poster(current, m.file, true);
