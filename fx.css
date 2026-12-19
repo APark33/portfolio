@@ -92,7 +92,7 @@ body::after {
 }
 #projects-h::before { content: "no. 01 — selected work"; color: #e8308a; }
 #programs-h::before { content: "no. 02 — programs"; color: #e86a17; }
-#awards-h::before { content: "no. 03 — recognition"; color: #d9940d; }
+#awards-h::before { content: "no. 03 — recognition"; color: #7c3aed; }
 #about-h::before { content: "no. 04 — about"; color: #1f9d84; }
 #contact-h::before { content: "no. 05 — say hello"; color: #3f74c9; }
 
@@ -102,14 +102,14 @@ body::after {
 }
 #projects-h::after { background: #e8308a; }
 #programs-h::after { background: #e86a17; }
-#awards-h::after { background: #d9940d; }
+#awards-h::after { background: #7c3aed; }
 #about-h::after { background: #1f9d84; }
 #contact-h::after { background: #3f74c9; }
 
 /* The headings themselves take their section colour, deep and saturated */
 #projects-h { color: #e8308a; }
 #programs-h { color: #d95d0b; }
-#awards-h { color: #a87408; }
+#awards-h { color: #6d28d9; }
 #about-h { color: #12805c; }
 #contact-h { color: #2b5cb8; }
 .section > h2::after { width: 74px; height: 6px; }
@@ -204,7 +204,7 @@ body::after {
    her name, the section titles, the footer name, the top-bar name */
 .hero h1, .section > h2, .giant, .bar-name {
   font-family: "Playfair Display", Georgia, serif !important;
-  font-style: normal !important; font-weight: 900; letter-spacing: -0.015em;
+  font-style: normal !important; font-weight: 700; letter-spacing: -0.015em;
 }
 .kicker, .section > h2::before, .marquee-track {
   font-family: "Playfair Display", Georgia, serif;
