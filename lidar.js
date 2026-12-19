@@ -48,12 +48,15 @@
   wheel(-0.25, 0.26, 0.92); wheel(0.85, 0.26, 0.92);
   wheel(-0.25, 0.26, -0.12); wheel(0.85, 0.26, -0.12);
 
-  // Colour by height: deep blue low, through cyan/green, to warm yellow high
+  // Colour by height, in her palette: Night low, through Turtle and
+  // Lilac, to Hot Pink at the top
+  var stops = [[22, 53, 80], [184, 182, 93], [200, 187, 216], [240, 150, 173]];
   function colour(y, bright) {
     var t = Math.max(0, Math.min(1, y / 2.3));
-    var r = Math.round(40 + 200 * Math.max(0, t - 0.45) * 1.8);
-    var g = Math.round(90 + 150 * Math.sin(t * Math.PI));
-    var b = Math.round(230 - 170 * t);
+    var seg = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(seg)), f = seg - i;
+    var r = Math.round(stops[i][0] + (stops[i + 1][0] - stops[i][0]) * f);
+    var g = Math.round(stops[i][1] + (stops[i + 1][1] - stops[i][1]) * f);
+    var b = Math.round(stops[i][2] + (stops[i + 1][2] - stops[i][2]) * f);
     var a = 0.35 + 0.65 * bright;
     return 'rgba(' + r + ',' + g + ',' + b + ',' + a.toFixed(2) + ')';
   }
@@ -93,7 +96,7 @@
 
   /* ---------- Draw ---------- */
   function draw() {
-    ctx.fillStyle = '#dcecfb'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#bcd7db'; ctx.fillRect(0, 0, W, H);
     if (!dragging && !reduce) tYaw += 0.0016; // slow idle rotation
     yaw += (tYaw - yaw) * 0.08; pitch += (tPitch - pitch) * 0.08;
     sweep = (sweep + 0.021) % (Math.PI * 2);
@@ -104,7 +107,7 @@
     var sensorAz = Math.atan2(0.4 - 0, 0.4 - 0); // rover head is the scan origin in model space
 
     // Sensor sweep line on the ground
-    ctx.strokeStyle = 'rgba(43,92,184,0.28)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(22,53,80,0.35)'; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(cx, cz - scale * 1.35);
     ctx.lineTo(cx + Math.cos(sweep) * scale * 2.6, cz + Math.sin(sweep) * scale * 0.9);
     ctx.stroke();

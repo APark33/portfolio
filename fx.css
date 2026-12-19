@@ -6,12 +6,12 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --paper: #f4edda; --sheet: #fffdf9; --ink: #463c46; --graphite: #8d7f8b;
-    --rule: #eedde6; --dykem: #e9679f; --dykem-soft: #fbe4ef; --well: #fdeedd;
+    --rule: #eedde6; --dykem: #ea5f96; --dykem-soft: #fbe4ef; --well: #fdeedd;
   }
 }
 :root[data-theme="light"] {
   --paper: #f4edda; --sheet: #fffdf9; --ink: #463c46; --graphite: #8d7f8b;
-  --rule: #eedde6; --dykem: #e9679f; --dykem-soft: #fbe4ef; --well: #fdeedd;
+  --rule: #eedde6; --dykem: #ea5f96; --dykem-soft: #fbe4ef; --well: #fdeedd;
 }
 
 /* Her idea: the page is a breadboard. Cream board, a light grid of
@@ -61,8 +61,8 @@ body {
 /* LiDAR: the black panel is gone — the scan now sits on a light bed
    that matches the board, with the points deepened and saturated
    so the cloud reads clearly in daylight colours */
-.lidar-bed { background: #dcecfb !important; }
-#lidar-canvas { filter: saturate(2.2) brightness(0.82) contrast(1.25); }
+.lidar-bed { background: #bcd7db !important; }
+#lidar-canvas { filter: none; }
 
 /* Her name: solid ink in the serif italic, with a bold marker-yellow
    highlight swiped behind it, like the highlighted words in her pins */
@@ -72,7 +72,7 @@ body {
   color: var(--ink);
   -webkit-text-fill-color: currentColor;
   animation: none;
-  background: linear-gradient(transparent 64%, #f7dd8b 64%, #f7dd8b 94%, transparent 94%);
+  background: linear-gradient(transparent 64%, #f6d97b 64%, #f6d97b 94%, transparent 94%);
   display: inline;
   padding: 0 0.08em;
 }
@@ -91,7 +91,7 @@ body::after {
   font-size: 1.3rem; font-weight: 400; letter-spacing: 0.02em;
   color: var(--dykem); margin-bottom: 6px;
 }
-#projects-h::before { content: "no. 01 — selected work"; color: #e9679f; }
+#projects-h::before { content: "no. 01 — selected work"; color: #ea5f96; }
 #programs-h::before { content: "no. 02 — programs"; color: #e86a17; }
 #awards-h::before { content: "no. 03 — recognition"; color: #7c3aed; }
 #about-h::before { content: "no. 04 — about"; color: #1f9d84; }
@@ -101,14 +101,14 @@ body::after {
 .section > h2::after {
   content: ""; display: block; width: 58px; height: 5px; border-radius: 3px; margin-top: 10px;
 }
-#projects-h::after { background: #e9679f; }
+#projects-h::after { background: #ea5f96; }
 #programs-h::after { background: #e86a17; }
 #awards-h::after { background: #7c3aed; }
 #about-h::after { background: #1f9d84; }
 #contact-h::after { background: #3f74c9; }
 
 /* The headings themselves take their section colour, deep and saturated */
-#projects-h { color: #e9679f; }
+#projects-h { color: #ea5f96; }
 #programs-h { color: #d95d0b; }
 #awards-h { color: #6d28d9; }
 #about-h { color: #12805c; }
@@ -118,7 +118,7 @@ body::after {
 /* The ribbon: quiet serif italics between hairlines */
 .marquee {
   overflow: hidden; white-space: nowrap;
-  background: #e9679f;
+  background: #ea5f96;
   padding: 13px 0; margin-top: clamp(40px, 6vw, 72px);
 }
 .marquee-track {
@@ -148,11 +148,11 @@ body::after {
   border: 1px solid var(--rule); border-radius: 999px; padding: 1px 9px 2px;
 }
 .tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(214 51 108 / 0.18); }
-#projects .tile::before { background: #e9679f; color: #fff; border-color: transparent; }
+#projects .tile::before { background: #ea5f96; color: #fff; border-color: transparent; }
 #programs .tile::before { background: #e86a17; color: #fff; border-color: transparent; }
 
 /* The "Now building" line goes solid poster pink, white text */
-.now-line { background: #e9679f !important; color: #fff !important; border-color: transparent !important; }
+.now-line { background: #ea5f96 !important; color: #fff !important; border-color: transparent !important; }
 .now-line .dot { background: #fff !important; box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55) !important; }
 .tile-img img, .tile-img video { transition: transform .6s ease; }
 .tile:hover .tile-img img, .tile:hover .tile-img video { transform: scale(1.03); }
@@ -184,20 +184,20 @@ body::after {
 .giant {
   font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
   font-size: clamp(3.6rem, 11.5vw, 10rem); line-height: 0.95; letter-spacing: -0.01em;
-  color: #e9679f; margin: 10px 0 18px; white-space: nowrap; overflow: hidden;
+  color: #ea5f96; margin: 10px 0 18px; white-space: nowrap; overflow: hidden;
 }
 
 
 /* One bold accent, used with confidence: a thick hot-pink top border
    on every tile. No rainbow — she said no. */
-#projects .tile, #programs .tile { border-top: 5px solid #e9679f; }
+#projects .tile, #programs .tile { border-top: 5px solid #ea5f96; }
 
 /* Dark mode is retired: the site is always the warm light design.
    The theme button is hidden and the light palette wins in every case. */
 .theme { display: none !important; }
 :root[data-theme="dark"] {
   --paper: #f4edda; --sheet: #fffdf9; --ink: #463c46; --graphite: #8d7f8b;
-  --rule: #eedde6; --dykem: #e9679f; --dykem-soft: #fbe4ef; --well: #fdeedd;
+  --rule: #eedde6; --dykem: #ea5f96; --dykem-soft: #fbe4ef; --well: #fdeedd;
 }
 
 /* Descriptions in black, not grey — every project/program description,
