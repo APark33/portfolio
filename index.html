@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anisa Park, engineering portfolio</title>
+  <meta name="description" content="Engineering & Design Portfolio by Anisa Park.">
+  <meta property="og:title" content="Anisa Park, engineering portfolio">
+  <meta property="og:description" content="Engineering & Design Portfolio by Anisa Park.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="bar">
+    <a class="bar-name" href="#top">Anisa Park</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#awards">Awards</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="resume.html">Resume</a>
+    </nav>
+    <button class="theme" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="frame">
+        <div class="zones zones-x" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <div class="zones zones-y" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+        <div class="sheet-area">
+          <h1 id="hero-name">Anisa Park</h1>
+          <p class="kicker">Engineering &amp; Design Portfolio</p>
+          <figure class="printer" id="printer">
+            <div class="print-bed">
+              <canvas id="print-canvas" role="img" aria-label="Your hero project image / print animation goes here"></canvas>
+              <!-- Put your hero image here: <img class="print-fallback" src="media/YOUR-PROJECT/hero.webp" alt="" width="966" height="615"> -->
+            </div>
+            <figcaption>
+              <span id="print-status">Your featured project name</span>
+              <button type="button" class="link-btn" id="print-again" hidden>Print it again</button>
+            </figcaption>
+          </figure>
+          <div class="hero-text">
+            <p class="lede">Hi! I'm Anisa, a high school student passionate about Engineering, 3D Printing, and Design</p>
+            <p class="now-line"><span class="dot" aria-hidden="true"></span><span>Now building: [your current project]</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reach" aria-label="Views and followers">
+      <a class="reach-num" href="#" target="_blank" rel="noopener"><span class="count" data-to="0">0</span></a>
+      <div class="reach-meta">
+        <a class="reach-label" href="#" target="_blank" rel="noopener">views<span>on @yourhandle</span></a>
+        <p class="reach-followers"><span class="count" id="followers" data-to="0" data-format="k">0</span>+ followers across platforms</p>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+      <div class="featured" id="featured"></div>
+      <div class="grid" id="grid"></div>
+      <!-- Projects are added in projects.js — the grid above fills itself. Empty = no tiles yet. -->
+
+      <aside class="models">
+        <p><strong>View my downloadable 3D models</strong><br>[downloads count]<br>[collections count]</p>
+        <p class="models-links">
+          <a href="#" target="_blank" rel="noopener">Printables</a>
+          <a href="#" target="_blank" rel="noopener">MakerWorld</a>
+        </p>
+      </aside>
+    </section>
+
+    <section id="awards" class="section" aria-labelledby="awards-h">
+      <h2 id="awards-h">Awards &amp; Recognition</h2>
+      <table class="awards">
+        <thead><tr><th scope="col">Year</th><th scope="col">Award</th><th scope="col">Recognition</th></tr></thead>
+        <tbody>
+          <tr><td>20XX</td><th scope="row">[Award name]<span>[Organization]</span></th>
+            <td><ul><li>[Recognition]</li></ul></td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="sub">Certificates</h3>
+      <dl class="skills">
+        <div><dt>[Certificate] | 20XX</dt><dd>[Description]</dd></div>
+      </dl>
+
+      <h3 class="sub">Sponsors</h3>
+      <div class="sponsor-collage">
+        <!-- Add sponsor logos / photos here, same layout as the original -->
+      </div>
+
+      <h3 class="sub">Skills</h3>
+      <dl class="skills">
+        <div><dt>CAD</dt><dd>[e.g. Fusion 360, Onshape]</dd></div>
+        <div><dt>3D printing</dt><dd>[e.g. FDM 3D Printing, Bambu Studio]</dd></div>
+        <div><dt>Programming</dt><dd>[e.g. Python, Arduino]</dd></div>
+        <div><dt>Simulation</dt><dd>[e.g. Autodesk FEA]</dd></div>
+      </dl>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <div class="about-body">
+        <p>[Write about yourself here — what got you into engineering, what you like building, and what you do outside engineering.]</p>
+      </div>
+      <table class="block about-block">
+        <caption class="sr">About Anisa</caption>
+        <tr><th scope="row">School</th><td>Bergen County Academies</td></tr>
+        <tr><th scope="row">Class of</th><td>2029</td></tr>
+        <tr><th scope="row">Focus</th><td>Engineering</td></tr>
+        <tr><th scope="row">Sponsors</th><td>[ ]</td></tr>
+        <tr><th scope="row">Builds on</th><td><a href="#" target="_blank" rel="noopener">@yourhandle</a></td></tr>
+      </table>
+      <figure class="about-photo">
+        <!-- <img src="media/site/your-photo.webp" alt="[describe the photo]" width="720" height="437" loading="lazy"> -->
+        <figcaption>[Photo caption]</figcaption>
+      </figure>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <p class="contact-main"><a href="mailto:you@example.com">you@example.com</a></p>
+      <p class="contact-links">
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" target="_blank" rel="noopener">X</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="resume.html">Resume</a>
+        <a href="#" target="_blank" rel="noopener">Printables</a>
+        <a href="#" target="_blank" rel="noopener">MakerWorld</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Anisa Park</p>
+    <p>Site layout assisted by AI. All projects and insights are my own.</p>
+  </footer>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <h2 id="sheet-title"></h2>
+      <button class="close" type="button" data-close aria-label="Close project">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="viewer">
+        <div class="stage" id="stage"></div>
+        <p class="stage-cap" id="stage-cap"></p>
+        <div class="thumbs" id="thumbs" role="list"></div>
+      </div>
+      <div class="notes" id="notes"></div>
+    </div>
+  </dialog>
+
+  <dialog id="zoom" class="zoom" aria-label="Full-size photo">
+    <img id="zoom-img" alt="">
+    <button class="close" type="button" data-close aria-label="Close photo">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </dialog>
+
+  <dialog id="model" class="model" aria-label="3D model viewer">
+    <canvas id="model-canvas"></canvas>
+    <p class="model-status" id="model-status">Loading model…</p>
+    <p class="model-hint">Drag to rotate. Scroll or pinch to zoom.</p>
+    <button class="close" type="button" data-close aria-label="Close 3D model">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </dialog>
+
+  <script src="projects.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
