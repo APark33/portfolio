@@ -42,8 +42,11 @@ body {
   body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23eadfc2'%3E%3Ccircle cx='8' cy='10' r='2'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3Ccircle cx='32' cy='10' r='2'/%3E%3Ccircle cx='44' cy='10' r='2'/%3E%3Ccircle cx='56' cy='10' r='2'/%3E%3Ccircle cx='8' cy='22' r='2'/%3E%3Ccircle cx='20' cy='22' r='2'/%3E%3Ccircle cx='32' cy='22' r='2'/%3E%3Ccircle cx='44' cy='22' r='2'/%3E%3Ccircle cx='56' cy='22' r='2'/%3E%3Ccircle cx='8' cy='42' r='2'/%3E%3Ccircle cx='20' cy='42' r='2'/%3E%3Ccircle cx='32' cy='42' r='2'/%3E%3Ccircle cx='44' cy='42' r='2'/%3E%3Ccircle cx='56' cy='42' r='2'/%3E%3Ccircle cx='8' cy='54' r='2'/%3E%3Ccircle cx='20' cy='54' r='2'/%3E%3Ccircle cx='32' cy='54' r='2'/%3E%3Ccircle cx='44' cy='54' r='2'/%3E%3Ccircle cx='56' cy='54' r='2'/%3E%3C/g%3E%3C/svg%3E"); }
 }
 
-/* LiDAR: punch the point colours up so the cloud reads clearly */
-#lidar-canvas { filter: saturate(1.8) brightness(1.35) contrast(1.05); }
+/* LiDAR: the black panel is gone — the scan now sits on a light bed
+   that matches the board, with the points deepened and saturated
+   so the cloud reads clearly in daylight colours */
+.lidar-bed { background: #f8f3e2 !important; }
+#lidar-canvas { filter: saturate(2.2) brightness(0.82) contrast(1.25); }
 
 /* Her name: solid ink in the serif italic, with a bold marker-yellow
    highlight swiped behind it, like the highlighted words in her pins */
@@ -179,6 +182,18 @@ body::after {
 :root[data-theme="dark"] {
   --paper: #f4edda; --sheet: #fffdf9; --ink: #463c46; --graphite: #8d7f8b;
   --rule: #eedde6; --dykem: #e8308a; --dykem-soft: #fbe4ef; --well: #fdeedd;
+}
+
+/* Her pick from Canva: the bold high-contrast serif of "art showcase"
+   (Playfair Display, black weight, upright) for every display heading —
+   her name, the section titles, the footer name, the top-bar name */
+.hero h1, .section > h2, .giant, .bar-name {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-style: normal !important; font-weight: 900; letter-spacing: -0.015em;
+}
+.kicker, .section > h2::before, .marquee-track {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: normal; font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {
