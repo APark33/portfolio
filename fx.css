@@ -93,7 +93,7 @@ body::after {
 }
 #projects-h::before { content: "no. 01 — selected work"; color: #ea5f96; }
 #programs-h::before { content: "no. 02 — programs"; color: #e86a17; }
-#awards-h::before { content: "no. 03 — recognition"; color: #7c3aed; }
+#awards-h::before { content: "no. 03 — recognition"; color: #7997e6; }
 #about-h::before { content: "no. 04 — about"; color: #1f9d84; }
 #contact-h::before { content: "no. 05 — say hello"; color: #3f74c9; }
 
@@ -103,14 +103,14 @@ body::after {
 }
 #projects-h::after { background: #ea5f96; }
 #programs-h::after { background: #e86a17; }
-#awards-h::after { background: #7c3aed; }
+#awards-h::after { background: #7997e6; }
 #about-h::after { background: #1f9d84; }
 #contact-h::after { background: #3f74c9; }
 
 /* The headings themselves take their section colour, deep and saturated */
 #projects-h { color: #ea5f96; }
 #programs-h { color: #d95d0b; }
-#awards-h { color: #6d28d9; }
+#awards-h { color: #6887e2; }
 #about-h { color: #12805c; }
 #contact-h { color: #2b5cb8; }
 .section > h2::after { width: 74px; height: 6px; }
