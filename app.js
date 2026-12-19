@@ -31,8 +31,13 @@
       ${p.featured ? blockTable(p.block) : ''}
     </button>`;
   }
-  $('#featured').innerHTML = projects.filter(p => p.featured).map(tile).join('');
-  $('#grid').innerHTML = projects.filter(p => !p.featured).map(tile).join('');
+  const builds = projects.filter(p => p.kind !== 'program');
+  const programs = projects.filter(p => p.kind === 'program');
+  $('#featured').innerHTML = builds.filter(p => p.featured).map(tile).join('');
+  $('#grid').innerHTML = builds.filter(p => !p.featured).map(tile).join('');
+  const pf = $('#prog-featured'), pg = $('#prog-grid');
+  if (pf) pf.innerHTML = programs.filter(p => p.featured).map(tile).join('');
+  if (pg) pg.innerHTML = programs.filter(p => !p.featured).map(tile).join('');
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-open]');
     if (t) location.hash = 'project/' + t.dataset.open;
