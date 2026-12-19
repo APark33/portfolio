@@ -27,7 +27,6 @@
 */
 window.PROJECTS = [
   {
-  {
     id: 'mrl-gokart',
     title: 'Go-Kart Redesign',
     summary: 'MRL Open \u2014 Mechatronics Research Laboratory, Bergen County Academies',
