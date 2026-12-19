@@ -48,10 +48,20 @@ window.PROJECTS = [
     featured: true,
     block: {
       Program: 'BWSI Summer Institute',
+      Teams: 'Planning, Ships',
     },
-    media: [],
+    cover: 'wind-maps-1.png',
+    media: [
+      { file: 'wind-maps-1.png', caption: 'Planning update: wind maps for tropical storm, strong tropical storm, and hurricane-force winds' },
+      { file: 'wind-maps-2.png', caption: 'Planning update: the three wind maps, one for each type of wind' },
+      { file: 'storm-impact.mp4', caption: 'Storm impact region for the model hurricane' },
+      { file: 'team.jpg', caption: 'Remote Sensing for Disaster Response: Public Information, Logistics, Planning, and Operations teams' },
+      { file: 'ships-team.jpg', caption: 'Ships team: Anisa Park, Ray Zhang, Ben Lao, Cleo Balaranjith, and Johannes Jangam' },
+    ],
     sections: [
-      { h: 'Overview', p: ['Details coming soon.'] },
+      { h: 'Overview', p: ['I was on two teams in this program: the Planning team and the Ships team.'] },
+      { h: 'Planning Team', p: ['I created the wind maps for the model hurricane our program was simulating. I buffered each predicted storm path by wind type: tropical storm (39\u201373 mph), strong tropical storm (50\u201373 mph), and hurricane-force (74+ mph). I made three graphics, one for each type of wind, and calculated where the buffered paths overlapped, including both the overlap area and the overlap percentage.'] },
+      { h: 'Ships Team', p: ['I was also a member of the Ships team, with Ray Zhang, Ben Lao, Cleo Balaranjith, and Johannes Jangam.'] },
     ],
     links: [],
   },
