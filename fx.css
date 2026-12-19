@@ -1,76 +1,117 @@
-/* ---------- Interactive layer (Anisa's own design, not the drawing-sheet look) ---------- */
+/* ---------- Art direction v2: a warm editorial gallery ----------
+   Cream paper, soft ink, one deep-green accent, serif display type,
+   hairline rules and lots of air. No gradients, no glows, no glare —
+   the work and the words carry it. */
 
-/* Her name in a slow blue-to-green gradient, the colours of her LiDAR point cloud */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --paper: #faf6ee; --sheet: #fffdf7; --ink: #2e2a25; --graphite: #7d7466;
+    --rule: #e4dac7; --dykem: #3d7a64; --dykem-soft: #e7efe6; --well: #f1e9d8;
+  }
+}
+:root[data-theme="light"] {
+  --paper: #faf6ee; --sheet: #fffdf7; --ink: #2e2a25; --graphite: #7d7466;
+  --rule: #e4dac7; --dykem: #3d7a64; --dykem-soft: #e7efe6; --well: #f1e9d8;
+}
+
+/* Her name: solid soft ink in the serif italic, large but graceful */
 .hero h1 {
-  background: linear-gradient(95deg, #2563eb, #0e7c6b, #22c55e, #38bdf8, #2563eb);
-  background-size: 280% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: name-flow 14s ease-in-out infinite;
-}
-@keyframes name-flow {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  font-size: clamp(3.9rem, 10.5vw, 8.75rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+  background: none;
 }
 
-/* Soft blue and green aurora glows drifting behind the hero */
-.hero { position: relative; overflow: clip; }
-.hero::before, .hero::after {
-  content: ""; position: absolute; border-radius: 50%;
-  filter: blur(90px); pointer-events: none; z-index: 0;
-}
-.hero::before {
-  width: 480px; height: 480px; right: -120px; top: -140px;
-  background: rgb(56 189 248 / 0.28);
-  animation: drift-a 16s ease-in-out infinite alternate;
-}
-.hero::after {
-  width: 420px; height: 420px; left: -100px; bottom: -180px;
-  background: rgb(34 197 94 / 0.22);
-  animation: drift-b 20s ease-in-out infinite alternate;
-}
-@keyframes drift-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(-70px, 50px) scale(1.15); } }
-@keyframes drift-b { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(80px, -40px) scale(0.95); } }
-.hero .frame { position: relative; z-index: 1; }
-
-/* A light that follows the visitor's cursor across the hero */
-.sheet-area::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), rgb(14 124 107 / 0.10), transparent 65%);
+/* A whisper of paper grain — texture, not decoration */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 2000; pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Scrolling ribbon between the hero and Projects */
+/* Section numbers in the serif italic, like chapter marks in a book */
+.section > h2::before {
+  display: block; font-family: "Instrument Serif", Georgia, serif; font-style: italic;
+  font-size: 1.05rem; font-weight: 400; letter-spacing: 0.02em;
+  color: var(--dykem); margin-bottom: 6px;
+}
+#projects-h::before { content: "no. 01 — selected work"; }
+#programs-h::before { content: "no. 02 — programs"; }
+#awards-h::before { content: "no. 03 — recognition"; }
+#about-h::before { content: "no. 04 — about"; }
+#contact-h::before { content: "no. 05 — say hello"; }
+
+/* The ribbon: quiet serif italics between hairlines */
 .marquee {
   overflow: hidden; white-space: nowrap;
   border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
-  padding: 14px 0; margin-top: clamp(40px, 6vw, 72px);
-  transform: rotate(-1.2deg) scale(1.02);
+  padding: 13px 0; margin-top: clamp(40px, 6vw, 72px);
 }
 .marquee-track {
-  display: inline-flex; gap: 0; width: max-content;
-  animation: marquee 26s linear infinite;
-  font-weight: 800; font-stretch: 118%; letter-spacing: 0.14em;
-  text-transform: uppercase; font-size: 1.05rem; color: var(--dykem);
+  display: inline-flex; width: max-content;
+  animation: marquee 32s linear infinite;
+  font-family: "Instrument Serif", Georgia, serif; font-style: italic;
+  font-size: 1.3rem; color: var(--graphite);
 }
 .marquee-track span { padding-right: 0.6em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* Sections and cards rise in as you scroll to them (class added by fx.js, so nothing hides without JS) */
-.fx-reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-.fx-reveal.in { opacity: 1; transform: none; }
-
-/* Project cards tilt in 3D toward the cursor, with a shine that follows it */
-.tile { position: relative; transform-style: preserve-3d; }
-.tile::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.20), transparent 60%);
-  transition: opacity .25s ease;
+/* Tiles: soft cards on the cream, hairline borders, a gentle lift.
+   Each carries a small serif number, counted automatically. */
+.section { counter-reset: tile; }
+.tile {
+  counter-increment: tile;
+  border: 1px solid var(--rule); border-radius: 20px;
+  background: var(--sheet);
+  box-shadow: 0 1px 2px rgb(74 62 40 / 0.05);
+  transition: transform .3s ease, box-shadow .3s ease;
 }
-.tile:hover::after { opacity: 1; }
+.tile::before {
+  content: counter(tile, decimal-leading-zero);
+  position: absolute; top: 12px; left: 12px; z-index: 3;
+  font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 0.95rem;
+  background: var(--sheet); color: var(--graphite);
+  border: 1px solid var(--rule); border-radius: 999px; padding: 1px 9px 2px;
+}
+.tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(74 62 40 / 0.10); }
+.tile-img img, .tile-img video { transition: transform .6s ease; }
+.tile:hover .tile-img img, .tile:hover .tile-img video { transform: scale(1.03); }
+
+/* Sections and cards rise in gently as you scroll to them */
+.fx-reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+.fx-reveal.in { opacity: 1; transform: none; }
+.tile.fx-reveal:hover { transform: translateY(-4px); }
+
+/* Custom cursor: a small soft ring that trails the pointer and
+   swells gently over anything clickable. The normal cursor stays. */
+.cursor-ring {
+  position: fixed; left: 0; top: 0; z-index: 3000; pointer-events: none;
+  width: 26px; height: 26px; margin: -13px 0 0 -13px;
+  border: 1.5px solid var(--dykem); border-radius: 50%;
+  opacity: 0; transition: width .25s ease, height .25s ease, margin .25s ease, opacity .3s ease, background .25s ease;
+}
+.cursor-ring.on { opacity: 0.65; }
+.cursor-ring.big { width: 50px; height: 50px; margin: -25px 0 0 -25px; background: color-mix(in srgb, var(--dykem) 10%, transparent); }
+@media (hover: none), (pointer: coarse) { .cursor-ring { display: none; } }
+
+::selection { background: var(--dykem-soft); color: var(--ink); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--rule); border: 2px solid var(--paper); border-radius: 6px; }
+
+/* Footer: her name once more, at poster size, in the serif italic */
+.foot { border-top: 1px solid var(--rule); }
+.giant {
+  font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
+  font-size: clamp(3.6rem, 11.5vw, 10rem); line-height: 0.95; letter-spacing: -0.01em;
+  color: var(--ink); margin: 10px 0 18px; white-space: nowrap; overflow: hidden;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .hero h1, .hero::before, .hero::after, .marquee-track { animation: none !important; }
+  .marquee-track { animation: none !important; }
   .fx-reveal { opacity: 1; transform: none; transition: none; }
+  .tile, .tile-img img, .tile-img video { transition: none; }
+  .cursor-ring { display: none; }
 }
