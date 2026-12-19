@@ -23,7 +23,7 @@
     @media (max-width: 820px) { .lidar { margin: 20px 18px 24px 0; } }
   </style>
   <script>
-    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    try { var t = localStorage.getItem('theme'); document.documentElement.dataset.theme = t || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
 </head>
 <body>
