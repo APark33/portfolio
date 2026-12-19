@@ -5,8 +5,8 @@
   --ink: #1a1d21;        /* text and heavy rules */
   --graphite: #59616c;   /* secondary text, field labels */
   --rule: #c8ced3;       /* light rules inside title blocks */
-  --dykem: #e4571d;      /* layout-fluid blue: links, focus, the one accent */
-  --dykem-soft: #fdeade;
+  --dykem: #0e7c6b;      /* layout-fluid blue: links, focus, the one accent */
+  --dykem-soft: #e0f2ec;
   --well: #e6eaeb;       /* behind contained renders */
 
   --wide: 125;
@@ -18,13 +18,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121519; --sheet: #1a1e24; --ink: #e7eaec; --graphite: #9aa3ad;
-    --rule: #343b44; --dykem: #ff9a66; --dykem-soft: #3a2417; --well: #dde2e5;
+    --rule: #343b44; --dykem: #6fe3c1; --dykem-soft: #17352e; --well: #dde2e5;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #121519; --sheet: #1a1e24; --ink: #e7eaec; --graphite: #9aa3ad;
-  --rule: #343b44; --dykem: #ff9a66; --dykem-soft: #3a2417; --well: #dde2e5;
+  --rule: #343b44; --dykem: #6fe3c1; --dykem-soft: #17352e; --well: #dde2e5;
   color-scheme: dark;
 }
 
