@@ -130,9 +130,7 @@ body::after {
   font-size: clamp(3.6rem, 11.5vw, 10rem); line-height: 0.95; letter-spacing: -0.01em;
   color: #d6336c; margin: 10px 0 18px; white-space: nowrap; overflow: hidden;
 }
-.giant::after {
-  content: " ✿ ♡ ✳"; font-size: 0.32em; font-style: normal; color: #d9940d; vertical-align: 0.9em;
-}
+
 
 /* Rainbow brush stripes, straight from her paintings: a strip of every
    colour along the very top of the page, and tile tops cycling the rainbow */
