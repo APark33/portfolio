@@ -57,7 +57,7 @@
     var r = Math.round(stops[i][0] + (stops[i + 1][0] - stops[i][0]) * f);
     var g = Math.round(stops[i][1] + (stops[i + 1][1] - stops[i][1]) * f);
     var b = Math.round(stops[i][2] + (stops[i + 1][2] - stops[i][2]) * f);
-    var a = 0.35 + 0.65 * bright;
+    var a = 0.6 + 0.4 * bright;
     return 'rgba(' + r + ',' + g + ',' + b + ',' + a.toFixed(2) + ')';
   }
 
@@ -136,7 +136,7 @@
       if (md < 70 && md > 0.01) { p.ox += (mdx / md) * (70 - md) * 0.06; p.oy += (mdy / md) * (70 - md) * 0.06; }
       p.ox *= 0.90; p.oy *= 0.90;
 
-      var rad = Math.max(0.7, 1.7 * s * (0.7 + p.b * 0.6));
+      var rad = Math.max(1.2, 2.7 * s * (0.75 + p.b * 0.55));
       ctx.fillStyle = colour(p.y, 0.25 + p.b * 0.75);
       ctx.beginPath(); ctx.arc(sx + p.ox, syy + p.oy, rad, 0, Math.PI * 2); ctx.fill();
     }
