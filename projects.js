@@ -50,7 +50,8 @@ window.PROJECTS = [
       Program: 'BWSI Summer Institute',
       Teams: 'Planning, Ships',
     },
-    cover: 'wind-maps-1.png',
+    cover: 'storm-impact.mp4',
+    coverClip: true,
     media: [
       { file: 'wind-maps-1.png', caption: 'Planning update: wind maps for tropical storm, strong tropical storm, and hurricane-force winds' },
       { file: 'wind-maps-2.png', caption: 'Planning update: the three wind maps, one for each type of wind' },
