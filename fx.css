@@ -6,17 +6,18 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     --paper: #f8f2ec; --sheet: #fffdf9; --ink: #463c46; --graphite: #8d7f8b;
-    --rule: #eedde6; --dykem: #cf4f86; --dykem-soft: #fbe4ef; --well: #fdeedd;
+    --rule: #eedde6; --dykem: #d6336c; --dykem-soft: #fbe4ef; --well: #fdeedd;
   }
 }
 :root[data-theme="light"] {
   --paper: #f8f2ec; --sheet: #fffdf9; --ink: #463c46; --graphite: #8d7f8b;
-  --rule: #eedde6; --dykem: #cf4f86; --dykem-soft: #fbe4ef; --well: #fdeedd;
+  --rule: #eedde6; --dykem: #d6336c; --dykem-soft: #fbe4ef; --well: #fdeedd;
 }
 
-/* The pastel sky from her poster: pale blue melting into blush and peach */
+/* The pastel sky from her poster: pale blue melting into blush and peach,
+   pushed stronger — she asked for bold, not washed out */
 body {
-  background: linear-gradient(180deg, #dfeefc 0%, #f3e9f6 42%, #fdeee6 78%, #fdf3e3 100%) fixed;
+  background: linear-gradient(180deg, #bcd9f7 0%, #eec9e4 38%, #fbc9d4 62%, #ffd9ae 100%) fixed;
 }
 
 /* Her name: solid soft ink in the serif italic, large but graceful */
@@ -39,26 +40,36 @@ body::after {
 /* Section numbers in the serif italic, like chapter marks in a book */
 .section > h2::before {
   display: block; font-family: "Instrument Serif", Georgia, serif; font-style: italic;
-  font-size: 1.05rem; font-weight: 400; letter-spacing: 0.02em;
+  font-size: 1.3rem; font-weight: 400; letter-spacing: 0.02em;
   color: var(--dykem); margin-bottom: 6px;
 }
-#projects-h::before { content: "no. 01 — selected work"; color: #cf4f86; }
-#programs-h::before { content: "no. 02 — programs"; color: #dd7434; }
-#awards-h::before { content: "no. 03 — recognition"; color: #c99327; }
-#about-h::before { content: "no. 04 — about"; color: #35917e; }
-#contact-h::before { content: "no. 05 — say hello"; color: #5b84c4; }
+#projects-h::before { content: "no. 01 — selected work"; color: #d6336c; }
+#programs-h::before { content: "no. 02 — programs"; color: #e86a17; }
+#awards-h::before { content: "no. 03 — recognition"; color: #d9940d; }
+#about-h::before { content: "no. 04 — about"; color: #1f9d84; }
+#contact-h::before { content: "no. 05 — say hello"; color: #3f74c9; }
+
+/* A bold little bar under each heading, in that section's poster colour */
+.section > h2::after {
+  content: ""; display: block; width: 58px; height: 5px; border-radius: 3px; margin-top: 10px;
+}
+#projects-h::after { background: #d6336c; }
+#programs-h::after { background: #e86a17; }
+#awards-h::after { background: #d9940d; }
+#about-h::after { background: #1f9d84; }
+#contact-h::after { background: #3f74c9; }
 
 /* The ribbon: quiet serif italics between hairlines */
 .marquee {
   overflow: hidden; white-space: nowrap;
-  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  background: #d6336c;
   padding: 13px 0; margin-top: clamp(40px, 6vw, 72px);
 }
 .marquee-track {
   display: inline-flex; width: max-content;
   animation: marquee 32s linear infinite;
   font-family: "Instrument Serif", Georgia, serif; font-style: italic;
-  font-size: 1.3rem; color: var(--dykem);
+  font-size: 1.35rem; color: #fff;
 }
 .marquee-track span { padding-right: 0.6em; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -80,7 +91,13 @@ body::after {
   background: var(--dykem-soft); color: var(--ink);
   border: 1px solid var(--rule); border-radius: 999px; padding: 1px 9px 2px;
 }
-.tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(74 62 40 / 0.10); }
+.tile:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgb(214 51 108 / 0.18); }
+#projects .tile::before { background: #d6336c; color: #fff; border-color: transparent; }
+#programs .tile::before { background: #e86a17; color: #fff; border-color: transparent; }
+
+/* The "Now building" line goes solid poster pink, white text */
+.now-line { background: #d6336c !important; color: #fff !important; border-color: transparent !important; }
+.now-line .dot { background: #fff !important; box-shadow: 0 0 0 0 rgb(255 255 255 / 0.55) !important; }
 .tile-img img, .tile-img video { transition: transform .6s ease; }
 .tile:hover .tile-img img, .tile:hover .tile-img video { transform: scale(1.03); }
 
@@ -111,15 +128,31 @@ body::after {
 .giant {
   font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
   font-size: clamp(3.6rem, 11.5vw, 10rem); line-height: 0.95; letter-spacing: -0.01em;
-  color: var(--ink); margin: 10px 0 18px; white-space: nowrap; overflow: hidden;
+  color: #d6336c; margin: 10px 0 18px; white-space: nowrap; overflow: hidden;
 }
+.giant::after {
+  content: " ✿ ♡ ✳"; font-size: 0.32em; font-style: normal; color: #d9940d; vertical-align: 0.9em;
+}
+
+/* Rainbow brush stripes, straight from her paintings: a strip of every
+   colour along the very top of the page, and tile tops cycling the rainbow */
+body::before {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 6px; z-index: 2500;
+  background: linear-gradient(90deg, #d6336c, #e86a17, #d9940d, #7bc950, #1f9d84, #3f74c9, #8b5cf6, #d6336c);
+}
+#projects .tile, #programs .tile { border-top: 5px solid #d6336c; }
+#projects .tile:nth-child(2), #programs .tile:nth-child(2) { border-top-color: #e86a17; }
+#projects .tile:nth-child(3), #programs .tile:nth-child(3) { border-top-color: #7bc950; }
+#projects .tile:nth-child(4), #programs .tile:nth-child(4) { border-top-color: #3f74c9; }
+#projects .tile:nth-child(5), #programs .tile:nth-child(5) { border-top-color: #8b5cf6; }
+#projects .tile:nth-child(6), #programs .tile:nth-child(6) { border-top-color: #d9940d; }
 
 /* Dark mode is retired: the site is always the warm light design.
    The theme button is hidden and the light palette wins in every case. */
 .theme { display: none !important; }
 :root[data-theme="dark"] {
   --paper: #f8f2ec; --sheet: #fffdf9; --ink: #463c46; --graphite: #8d7f8b;
-  --rule: #eedde6; --dykem: #cf4f86; --dykem-soft: #fbe4ef; --well: #fdeedd;
+  --rule: #eedde6; --dykem: #d6336c; --dykem-soft: #fbe4ef; --well: #fdeedd;
 }
 
 @media (prefers-reduced-motion: reduce) {
