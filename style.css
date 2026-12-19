@@ -91,13 +91,13 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .hero { padding-top: clamp(20px, 4vw, 40px); }
 .frame {
   position: relative;
-  border: 1.5px solid var(--ink);
+  border: 0;
   padding: 22px;
   background: var(--paper);
 }
-.frame::before { content: ""; position: absolute; inset: 21px; border: 1px solid var(--ink); pointer-events: none; }
+.frame::before { content: ""; position: absolute; inset: 21px; border: 0; pointer-events: none; }
 /* zone markers around the border, like the A–D / 1–8 grid on a real drawing */
-.zones { position: absolute; display: flex; color: var(--graphite); font-size: 0.68rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+.zones { position: absolute; display: none; color: var(--graphite); font-size: 0.68rem; font-variant-numeric: tabular-nums; pointer-events: none; }
 .zones span { flex: 1; display: grid; place-items: center; }
 .zones-x { left: 22px; right: 22px; top: 0; height: 22px; }
 .zones-x::after { content: ""; }
@@ -125,7 +125,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 }
 .hero-text { grid-area: text; align-self: center; padding: clamp(20px, 3vw, 36px) 0 clamp(24px, 3.5vw, 40px); display: grid; gap: 22px; }
 .lede { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.36; max-width: 28ch; font-stretch: 96%; }
-.now-line { display: flex; align-items: center; gap: 14px; font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 750; font-stretch: 112%; line-height: 1.15; color: var(--ink); padding: 16px 18px; border: 1.5px solid var(--ink); background: var(--dykem-soft); width: fit-content; max-width: 100%; }
+.now-line { display: flex; align-items: center; gap: 14px; font-size: clamp(1.35rem, 2.4vw, 1.9rem); font-weight: 750; font-stretch: 112%; line-height: 1.15; color: var(--ink); padding: 16px 18px; border: 0; background: var(--dykem-soft); width: fit-content; max-width: 100%; }
 .now-line .dot { width: 14px; height: 14px; top: 0; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--dykem); flex: none; position: relative; top: -1px; box-shadow: 0 0 0 0 var(--dykem); animation: pulse 2.4s ease-out infinite; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dykem) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
@@ -163,7 +163,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .block {
   width: 100%;
   border-collapse: collapse;
-  border: 1.5px solid var(--ink);
+  border: 0;
   background: var(--sheet);
   font-size: 0.9rem;
 }
@@ -180,7 +180,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
   display: flex; flex-direction: column;
   width: 100%; padding: 0; margin: 0; text-align: left;
   font: inherit; color: inherit; background: var(--sheet);
-  border: 1.5px solid var(--ink);
+  border: 0;
   cursor: pointer;
   transition: transform .18s ease, box-shadow .18s ease;
 }
@@ -240,7 +240,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .about-photo { grid-column: 2; grid-row: 2 / span 2; }
 .about-body { display: grid; align-content: start; gap: 16px; font-size: 1.2rem; line-height: 1.55; max-width: 34em; }
 .about-photo { margin: 0; }
-.about-photo img { width: 100%; height: auto; border: 1.5px solid var(--ink); }
+.about-photo img { width: 100%; height: auto; border: 0; }
 .about-photo figcaption { color: var(--graphite); font-size: 0.9rem; margin-top: 8px; }
 @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 28px; } .about-block, .about-photo { grid-column: 1; grid-row: auto; margin-top: 0; } }
 
@@ -262,7 +262,7 @@ dialog::backdrop { background: rgb(10 12 15 / 0.72); }
   width: min(1180px, calc(100vw - 32px)); max-width: none;
   max-height: calc(100dvh - 32px);
   background: var(--sheet);
-  border: 1.5px solid var(--ink);
+  border: 0;
   overflow: auto;
 }
 .sheet[open] { animation: sheet-in .22s ease-out; }
@@ -291,7 +291,7 @@ dialog::backdrop { background: rgb(10 12 15 / 0.72); }
 .notes ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
 .notes .lead { color: var(--ink); font-size: 1.1rem; line-height: 1.45; }
 .links { display: grid; gap: 8px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 10px 16px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 10px 16px; border: 0; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
 .btn:hover { background: var(--dykem); border-color: var(--dykem); }
 @media (max-width: 820px) {
   .sheet { width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; }
@@ -316,7 +316,7 @@ dialog::backdrop { background: rgb(10 12 15 / 0.72); }
   display: grid; grid-template-columns: 1fr 1.25fr 1fr 1fr; grid-template-rows: auto auto;
   gap: 16px; align-items: center; max-width: 1100px; padding: 12px 0 24px;
 }
-.sc-photo { margin: 0; border: 1.5px solid var(--ink); background: var(--sheet); padding: 8px 8px 10px; box-shadow: 4px 4px 0 var(--ink); }
+.sc-photo { margin: 0; border: 0; background: var(--sheet); padding: 8px 8px 10px; box-shadow: 4px 4px 0 var(--ink); }
 .sc-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .sc-photo figcaption { font-size: 0.82rem; color: var(--graphite); margin-top: 6px; text-align: center; font-weight: 600; }
 .sc-bambu-photo { grid-column: 1; grid-row: 1 / span 2; transform: rotate(-2.5deg); }
@@ -324,7 +324,7 @@ dialog::backdrop { background: rgb(10 12 15 / 0.72); }
 .sc-ldo-photo { grid-column: 4; grid-row: 1 / span 2; transform: rotate(-1.5deg); }
 .sc-logo {
   display: grid; justify-items: center; gap: 10px; padding: 24px 16px;
-  border: 1.5px solid var(--ink); background: #fff; color: #1a1d21; text-decoration: none; text-align: center;
+  border: 0; background: #fff; color: #1a1d21; text-decoration: none; text-align: center;
   transition: transform .15s ease;
 }
 .sc-logo:hover { transform: translateY(-3px); }
