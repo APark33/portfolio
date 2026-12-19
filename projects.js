@@ -27,6 +27,29 @@
 */
 window.PROJECTS = [
   {
+  {
+    id: 'mrl-gokart',
+    title: 'Go-Kart Redesign',
+    summary: 'MRL Open \u2014 Mechatronics Research Laboratory, Bergen County Academies',
+    featured: true,
+    block: {
+      Program: 'MRL Open',
+      Year: '2025',
+    },
+    cover: 'kart-1.jpg',
+    media: [
+      { file: 'kart-1.jpg', caption: 'Anisa in the finished go-kart' },
+      { file: 'kart-before.jpg', caption: 'The original go-kart in the MRL lab, before the redesign' },
+      { file: 'kart-engine.jpg', caption: 'Engine replacement work on the original kart' },
+      { file: 'kart-frame.jpg', caption: 'Working on the kart\u2019s steering linkage' },
+      { file: 'kart-team.jpg', caption: 'The MRL Open team with the finished go-kart' },
+    ],
+    sections: [
+      { h: 'Overview', p: ['Selected as one of ten freshmen to participate in Bergen County Academies\u2019 Mechatronics Research Laboratory (MRL Open), collaborating on the redesign and mechanical optimization of a go-kart. Contributed to the design and prototyping of a rear diffuser and front spoiler to enhance aerodynamic performance, alongside engine replacement, structural modifications, and hands-on fabrication. Applied principles of mechanical engineering, aerodynamics, and iterative design to address real-world engineering challenges.'] },
+    ],
+    links: [],
+  },
+  {
     id: 'bwsi',
     title: 'BWSI - Applied Engineering, AI & Future Tech Spring 2026',
     summary: 'BWSI Spring Program',
