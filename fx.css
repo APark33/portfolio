@@ -144,18 +144,9 @@ body::after {
 }
 
 
-/* Rainbow brush stripes, straight from her paintings: a strip of every
-   colour along the very top of the page, and tile tops cycling the rainbow */
-body::before {
-  content: ""; position: fixed; top: 0; left: 0; right: 0; height: 10px; z-index: 2500;
-  background: linear-gradient(90deg, #e8308a, #e86a17, #d9940d, #7bc950, #1f9d84, #3f74c9, #8b5cf6, #e8308a);
-}
+/* One bold accent, used with confidence: a thick hot-pink top border
+   on every tile. No rainbow — she said no. */
 #projects .tile, #programs .tile { border-top: 5px solid #e8308a; }
-#projects .tile:nth-child(2), #programs .tile:nth-child(2) { border-top-color: #e86a17; }
-#projects .tile:nth-child(3), #programs .tile:nth-child(3) { border-top-color: #7bc950; }
-#projects .tile:nth-child(4), #programs .tile:nth-child(4) { border-top-color: #3f74c9; }
-#projects .tile:nth-child(5), #programs .tile:nth-child(5) { border-top-color: #8b5cf6; }
-#projects .tile:nth-child(6), #programs .tile:nth-child(6) { border-top-color: #d9940d; }
 
 /* Dark mode is retired: the site is always the warm light design.
    The theme button is hidden and the light palette wins in every case. */
