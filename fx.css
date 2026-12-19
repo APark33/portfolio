@@ -109,6 +109,14 @@ body::after {
   color: var(--ink); margin: 10px 0 18px; white-space: nowrap; overflow: hidden;
 }
 
+/* Dark mode is retired: the site is always the warm light design.
+   The theme button is hidden and the light palette wins in every case. */
+.theme { display: none !important; }
+:root[data-theme="dark"] {
+  --paper: #faf6ee; --sheet: #fffdf7; --ink: #2e2a25; --graphite: #7d7466;
+  --rule: #e4dac7; --dykem: #3d7a64; --dykem-soft: #e7efe6; --well: #f1e9d8;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none !important; }
   .fx-reveal { opacity: 1; transform: none; transition: none; }
