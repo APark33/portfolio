@@ -62,7 +62,7 @@ body::after {
    Each carries a small serif number, counted automatically. */
 .section { counter-reset: tile; }
 .tile {
-  counter-increment: tile;
+  counter-increment: tile; position: relative;
   border: 1px solid var(--rule); border-radius: 20px;
   background: var(--sheet);
   box-shadow: 0 1px 2px rgb(74 62 40 / 0.05);
