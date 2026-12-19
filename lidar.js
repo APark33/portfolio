@@ -93,7 +93,7 @@
 
   /* ---------- Draw ---------- */
   function draw() {
-    ctx.fillStyle = '#f8f3e2'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#dcecfb'; ctx.fillRect(0, 0, W, H);
     if (!dragging && !reduce) tYaw += 0.0016; // slow idle rotation
     yaw += (tYaw - yaw) * 0.08; pitch += (tPitch - pitch) * 0.08;
     sweep = (sweep + 0.021) % (Math.PI * 2);
