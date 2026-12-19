@@ -200,6 +200,13 @@ body::after {
   --rule: #eedde6; --dykem: #e8308a; --dykem-soft: #fbe4ef; --well: #fdeedd;
 }
 
+/* Descriptions in black, not grey — every project/program description,
+   tile summary, lead paragraph and caption reads in solid near-black */
+.notes p, .notes li, .lead, .tile p, .contact-note, .skills dd,
+.stage-cap, .sc-photo figcaption, .about-photo figcaption, .lidar figcaption {
+  color: #1f1b22 !important;
+}
+
 /* Her pick from Canva: the bold high-contrast serif of "art showcase"
    (Playfair Display, black weight, upright) for every display heading —
    her name, the section titles, the footer name, the top-bar name */
