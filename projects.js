@@ -31,6 +31,7 @@ window.PROJECTS = [
     title: 'BWSI - Applied Engineering, AI & Future Tech Spring 2026',
     summary: 'BWSI Spring Program',
     featured: true,
+    kind: 'program',
     block: {
       Program: 'BWSI',
       Term: 'Spring 2026',
@@ -46,6 +47,7 @@ window.PROJECTS = [
     title: 'BWSI - Remote Sensing for Disaster Response',
     summary: 'BWSI Summer Institute',
     featured: true,
+    kind: 'program',
     block: {
       Program: 'BWSI Summer Institute',
       Teams: 'Planning, Ships',
