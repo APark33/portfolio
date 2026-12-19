@@ -25,11 +25,19 @@ body {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='96'%3E%3Cpath d='M8 88 C 44 8, 86 8, 122 66' fill='none' stroke='%23e86a17' stroke-width='6' stroke-linecap='round'/%3E%3Crect x='2' y='82' width='12' height='7' fill='%23b9bec6'/%3E%3Crect x='114' y='60' width='12' height='7' fill='%23b9bec6'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='32'%3E%3Crect x='0' y='14' width='96' height='3' fill='%23b9bec6'/%3E%3Crect x='30' y='6' width='36' height='19' rx='9' fill='%23d9b77c'/%3E%3Crect x='39' y='6' width='4' height='19' fill='%23e23b3b'/%3E%3Crect x='47' y='6' width='4' height='19' fill='%237c3aed'/%3E%3Crect x='55' y='6' width='4' height='19' fill='%238a5a2b'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23eadfc2'%3E%3Ccircle cx='8' cy='10' r='2'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3Ccircle cx='32' cy='10' r='2'/%3E%3Ccircle cx='44' cy='10' r='2'/%3E%3Ccircle cx='56' cy='10' r='2'/%3E%3Ccircle cx='8' cy='22' r='2'/%3E%3Ccircle cx='20' cy='22' r='2'/%3E%3Ccircle cx='32' cy='22' r='2'/%3E%3Ccircle cx='44' cy='22' r='2'/%3E%3Ccircle cx='56' cy='22' r='2'/%3E%3Ccircle cx='8' cy='42' r='2'/%3E%3Ccircle cx='20' cy='42' r='2'/%3E%3Ccircle cx='32' cy='42' r='2'/%3E%3Ccircle cx='44' cy='42' r='2'/%3E%3Ccircle cx='56' cy='42' r='2'/%3E%3Ccircle cx='8' cy='54' r='2'/%3E%3Ccircle cx='20' cy='54' r='2'/%3E%3Ccircle cx='32' cy='54' r='2'/%3E%3Ccircle cx='44' cy='54' r='2'/%3E%3Ccircle cx='56' cy='54' r='2'/%3E%3C/g%3E%3C/svg%3E");
-  background-position: right 34px top 120px, right 56px bottom 48px, left -6px top 46%, left 44px bottom 72px, 0 0;
+  /* Plugged into the page itself, legs on the hole grid — they stay in
+     their spot when you scroll, like real components on a board */
+  background-position: 1052px 108px, 1244px 2600px, 4px 900px, 68px 1800px, 0 0;
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
   background-size: auto, auto, auto, auto, 64px 64px;
-  background-attachment: fixed, fixed, fixed, fixed, scroll;
+  background-attachment: scroll;
 }
+@media (max-width: 1150px) {
+  body { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23eadfc2'%3E%3Ccircle cx='8' cy='10' r='2'/%3E%3Ccircle cx='20' cy='10' r='2'/%3E%3Ccircle cx='32' cy='10' r='2'/%3E%3Ccircle cx='44' cy='10' r='2'/%3E%3Ccircle cx='56' cy='10' r='2'/%3E%3Ccircle cx='8' cy='22' r='2'/%3E%3Ccircle cx='20' cy='22' r='2'/%3E%3Ccircle cx='32' cy='22' r='2'/%3E%3Ccircle cx='44' cy='22' r='2'/%3E%3Ccircle cx='56' cy='22' r='2'/%3E%3Ccircle cx='8' cy='42' r='2'/%3E%3Ccircle cx='20' cy='42' r='2'/%3E%3Ccircle cx='32' cy='42' r='2'/%3E%3Ccircle cx='44' cy='42' r='2'/%3E%3Ccircle cx='56' cy='42' r='2'/%3E%3Ccircle cx='8' cy='54' r='2'/%3E%3Ccircle cx='20' cy='54' r='2'/%3E%3Ccircle cx='32' cy='54' r='2'/%3E%3Ccircle cx='44' cy='54' r='2'/%3E%3Ccircle cx='56' cy='54' r='2'/%3E%3C/g%3E%3C/svg%3E"); }
+}
+
+/* LiDAR: punch the point colours up so the cloud reads clearly */
+#lidar-canvas { filter: saturate(1.8) brightness(1.35) contrast(1.05); }
 
 /* Her name: solid ink in the serif italic, with a bold marker-yellow
    highlight swiped behind it, like the highlighted words in her pins */
