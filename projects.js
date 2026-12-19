@@ -41,4 +41,18 @@ window.PROJECTS = [
     ],
     links: [],
   },
+  {
+    id: 'bwsi-remote-sensing',
+    title: 'BWSI - Remote Sensing for Disaster Response',
+    summary: 'BWSI Summer Institute',
+    featured: true,
+    block: {
+      Program: 'BWSI Summer Institute',
+    },
+    media: [],
+    sections: [
+      { h: 'Overview', p: ['Details coming soon.'] },
+    ],
+    links: [],
+  },
 ];
