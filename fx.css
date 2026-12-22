@@ -230,3 +230,4 @@ body::after {
   .tile, .tile-img img, .tile-img video { transition: none; }
   .cursor-ring { display: none; }
 }
+.section > h2::before { content: none !important; display: none !important; }
