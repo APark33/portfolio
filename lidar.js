@@ -50,7 +50,7 @@
 
   // Colour by height, in her palette: Night low, through Turtle and
   // Lilac, to Hot Pink at the top
-  var stops = [[22, 53, 80], [184, 182, 93], [200, 187, 216], [240, 150, 173]];
+  var stops = [[27, 58, 88], [43, 124, 140], [64, 145, 120], [126, 178, 168]];
   function colour(y, bright) {
     var t = Math.max(0, Math.min(1, y / 2.3));
     var seg = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(seg)), f = seg - i;
@@ -96,7 +96,7 @@
 
   /* ---------- Draw ---------- */
   function draw() {
-    ctx.fillStyle = '#bcd7db'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#c8dedd'; ctx.fillRect(0, 0, W, H);
     if (!dragging && !reduce) tYaw += 0.0016; // slow idle rotation
     yaw += (tYaw - yaw) * 0.08; pitch += (tPitch - pitch) * 0.08;
     sweep = (sweep + 0.021) % (Math.PI * 2);
