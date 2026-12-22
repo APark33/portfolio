@@ -66,7 +66,7 @@ body {
 /* LiDAR: the black panel is gone — the scan now sits on a light bed
    that matches the board, with the points deepened and saturated
    so the cloud reads clearly in daylight colours */
-.lidar-bed { background: #c8dedd !important; }
+.lidar-bed { background: #c8dedd !important; border: 2px solid var(--ink) !important; }
 #lidar-canvas { filter: none; }
 
 /* Her name: solid ink in the serif italic, with a bold marker-yellow
